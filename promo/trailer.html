@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VBTI · 你是哪种 AI 玩家？</title>
+<!-- 开场 -->
+<style>
+body:has(#vb-intro){margin:0;overflow:hidden;background:#112d2b}
+#vb-intro{border:none;max-width:none;max-height:none;position:fixed;inset:0;padding:0;margin:0;width:100%;height:100vh;height:100dvh;background:#142f2e;color:#fffdf6;font:600 15px/1.5 system-ui,"PingFang SC",sans-serif}
+#vb-intro[open]{display:flex;justify-content:center;align-items:center;flex-direction:column}
+#vb-intro .screen{position:relative;aspect-ratio:9/16;width:min(100vw,calc((100dvh - 60px - env(safe-area-inset-bottom)) * .5625));background:#fffbed}
+#vb-intro video{display:block;width:100%;height:100%;cursor:pointer}
+#vb-intro .cut{position:absolute;left:16%;width:68%;top:73%;height:11%;cursor:pointer}
+#vb-intro nav{display:flex;align-items:center;gap:6px;padding:8px 0 max(8px,env(safe-area-inset-bottom));width:min(96vw,420px);justify-content:space-around}
+#vb-intro button,#vb-intro a{padding:8px;border:0;background:none;color:inherit;cursor:pointer;font:inherit;text-decoration:none}
+#vb-intro button:hover,#vb-intro a:hover{text-decoration:underline}
+#vb-intro nav a{color:#172f2f;background:#ffcf49;border-radius:6px;padding:8px 18px}
+#vb-intro [hidden]{display:none}
+#vb-intro #vb-error{position:absolute;top:43%;text-align:center;color:#143630;width:100%}
+#vb-intro .cut{padding:0}
+#vb-intro #vb-begin{position:absolute;top:87%;left:50%;transform:translateX(-50%);background:#ffdd41;color:#191629;border:3px solid #191629;box-shadow:0 4px #191629;padding:7px 17px;white-space:nowrap;font-weight:900}
+@media(max-width:350px){#vb-intro{font-size:13px}}
+</style>
+<dialog id="vb-intro" aria-label="VBTI 宣传片">
+  <div class="screen">
+    <video playsinline preload="auto" src="action.mp4" aria-label="VBTI 像素快问快答，点画面可暂停或播放"></video>
+    <button id="vb-begin">▶ 有声播放</button>
+    <a class="cut" href="../index.html" aria-label="开始测试" hidden></a>
+    <div id="vb-error" hidden>未能加载影片，仍可直接开测。</div>
+  </div>
+  <nav><button id="vb-play">播放</button><button id="vb-sound">打开声音</button><a href="../index.html">直接开测 ↗</a></nav>
+</dialog>
+<script>
+(()=>{
+  const wrap=document.getElementById('vb-intro'),v=wrap.querySelector('video'),play=wrap.querySelector('#vb-play'),audio=wrap.querySelector('#vb-sound');
+  const begin=wrap.querySelector('#vb-begin');
+  wrap.showModal();
+  v.addEventListener('playing',()=>begin.hidden=true);
+  begin.onclick=()=>{v.muted=false;v.play().catch(sync)};
+  const sync=()=>{
+    play.textContent=v.ended?'再看一次':v.paused?'播放':'暂停';
+    audio.textContent=v.muted?'打开声音':'静音';
+    wrap.querySelector('.cut').hidden=v.currentTime<15.44;
+  };
+  for(const event of ['play','pause','timeupdate','ended','volumechange'])v.addEventListener(event,sync);
+  play.onclick=v.onclick=()=>v.paused?v.play().catch(sync):v.pause();
+  audio.onclick=()=>{v.muted=!v.muted;if(!v.muted&&v.paused)v.play().catch(sync)};
+  v.onerror=()=>{wrap.querySelector('#vb-error').hidden=false;play.hidden=audio.hidden=begin.hidden=true};
+  if(v.error)v.onerror();
+  wrap.oncancel=e=>{e.preventDefault();wrap.querySelector('nav a').click()};
+  for(const a of wrap.querySelectorAll('a'))a.onclick=e=>{
+    if(!window.__VBTI)return;
+    e.preventDefault();v.pause();wrap.close();wrap.remove();
+    window.__VBTI.startNewQuiz();
+  };
+  sync();
+})();
+</script>
+<!-- 正片结束 -->
+</html>

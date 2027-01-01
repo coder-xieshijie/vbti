@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VBTI · AI 玩家精神状态测试</title>
+<style>
+/* __INLINE_CSS__ */
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <path id="life" d="M1 1h3v1h1v1h1V2h1V1h3v1h1v4h-1v1H9v1H8v1H7v1H6v1H5v-1H4V9H3V8H2V7H1V6H0V2h1z"/>
+    <g id="code-buddy" shape-rendering="crispEdges">
+      <path fill="#147eff" d="M6 1h8v1h2v1h2v1h2v2h-2v2h1v5h-1v2h1v2h-2v1h-2v-1h-2v2h-2v1H8v-1H7v-2H5v1H3v-1H1v-2h1v-2H1V8h1V6H0V4h2V3h2V2h2Z"/>
+      <path fill="#00bcfb" d="M1 10h2v2h4v1h7v-1h3v-2h2v3h-1v2h1v2h-2v1h-2v-1h-2v2h-2v1H8v-1H7v-2H5v1H3v-1H1v-2h1v-2H1Z"/>
+      <path fill="#52edf4" d="M6 14h4v1h4v1h3v2h-2v-1h-2v2h-2v1H8v-1H7v-3H6Z"/>
+      <path fill="#fff" d="M5 6h2v4H5zM13 6h2v4h-2z"/>
+    </g>
+    <path id="upload" d="M9 1h2v2h2v2h2v2h-3V5h-1v8H9V5H8v2H5V5h2V3h2zM2 10h2v6h12v-6h2v8H2z"/>
+  </defs>
+</svg>
+
+<div class="scenery" aria-hidden="true">
+  <svg class="land" viewBox="0 0 360 56" preserveAspectRatio="none" shape-rendering="crispEdges">
+    <path fill="#e5edda" d="M0 12h13v3h8v4h5v4h9v4h11v5h8v3h34v4h6v3h38v2h53v-3h36v-3h12v-3h12v-4h11v-3h8v-4h14v4h8v4h24v-8h15v-5h8v-4h9v-4h18v45H0Z"/>
+    <path fill="#cedfc1" d="M0 22h13v4h9v4h18v6h9v3h19v-5h8v-4h14v4h8v4h8v4h21v2h16v2h70v-2h26v-3h19v-4h13v4h10v-4h14v-4h9v-4h19v3h7v-7h9v-4h9v-3h12v38H0Z"/>
+    <g id="bush">
+      <path fill="#93bb8b" d="M0 28h6v-3h7v3h4v6h4v-3h7v3h3v5h7v3h4v5h7v4H0Z"/>
+      <path fill="#75a47a" d="M0 38h5v-3h5v3h3v4h7v-2h4v3h3v3h6v3h6v2H0Z"/>
+      <path fill="#c7db9f" d="M4 29h4v2H4zm18 5h3v2h-3zm10 7h3v1h-3z"/>
+    </g>
+    <use href="#bush" transform="translate(360 -1) scale(-1 1)"/>
+    <path fill="#86ad7b" d="M0 48h360v8H0z"/>
+    <path fill="#a7ca8e" d="M0 49h360v7H0z"/>
+    <path fill="#c4de9e" d="M0 49h360v2H0z"/>
+    <path fill="#8bb77e" d="M11 51h6v1h-6zm9 2h3v1h-3zm43-2h5v1h-5zm46 2h4v1h-4zm123-1h6v1h-6zm91-1h3v1h-3zm14 2h7v1h-7z"/>
+    <defs><g id="flower"><path fill="#62956c" d="M0 0h1v5H0zM-2 2h2v1h-2zm3-1h2v1H1z"/><path fill="currentColor" d="M-1-3h3v1h1v2H2v1h-3V0h-1v-2h1z"/><path fill="#ffd261" d="M0-2h1v2H0z"/></g></defs>
+    <use href="#flower" x="16" y="45" color="#fffef2"/><use href="#flower" x="25" y="46" color="#ec9878"/>
+    <use href="#flower" x="310" y="45" color="#fffef2"/><use href="#flower" x="337" y="45" color="#fffdf5"/>
+  </svg>
+  <svg class="cloud" viewBox="0 0 36 12" shape-rendering="crispEdges"><path id="cloud-shape" d="M0 8h3V6h6V3h3V1h9v2h3v3h5v2h5v2h2v2H0z"/></svg>
+  <svg class="cloud right" viewBox="0 0 36 12"><use href="#cloud-shape"/></svg>
+</div>
+<main class="app-shell">
+  <section id="view-home" class="view active">
+    <header class="topline">
+      <div class="brand">
+        <svg aria-hidden="true" viewBox="0 0 22 15" shape-rendering="crispEdges"><path fill="currentColor" d="M3 1h16v2h2v4h1v7h-5v-2h-2v-2H7v2H5v2H0V7h1V3h2z"/><path fill="#fffef5" d="M5 3h2v2h2v2H7v2H5V7H3V5h2z"/><path fill="#ffcc46" d="M13 6h2v2h-2z"/><path fill="#fa8573" d="M16 3h2v2h-2z"/></svg>
+        AI 玩家精神状态测试
+      </div>
+      <button type="button" id="btn-open-pokedex-home">
+        <svg aria-hidden="true" viewBox="0 0 14 14"><path fill="currentColor" d="M0 0h6v6H0zM8 0h6v6H8zM0 8h6v6H0zM8 8h6v6H8z"/></svg>身份图鉴
+      </button>
+    </header>
+    <div class="home-stage">
+      <div class="wordmark" aria-hidden="true">
+        <svg viewBox="0 0 93 29" shape-rendering="crispEdges">
+          <defs>
+            <path id="letters" fill-rule="evenodd" d="M6 4h5v11h2v3h3v-3h2V4h5v12h-2v3h-2v3h-2v2h-5v-2h-2v-3H8v-3H6Z
+            M29 4h14v2h2v6h-2v3h2v7h-2v2H29ZM34 8v4h6V8ZM34 16v4h6v-4Z
+            M51 4h18v5h-6v15h-6V9h-6ZM75 4h13v5h-4v10h4v5H75v-5h4V9h-4Z"/>
+            <path id="spark" d="M0-3h1v2h1v1h2v1H2v1H1v2H0V2h-1V1h-2V0h2v-1h1Z"/>
+          </defs>
+          <g id="arcade-logo"><g stroke="#22362f" stroke-width="3.5" stroke-linejoin="miter">
+            <use href="#letters" y="2" x="0.7"/><use href="#letters"/>
+          </g>
+          <use href="#letters" fill="#ef9a39" y="1"/><use href="#letters" fill="#ffcf55"/>
+          <path fill="#ffed9d" d="M6 4h5v1H6zm12 0h5v1h-5zm11 0h14v1H29zm22 0h18v1H51zm24 0h13v1H75z"/></g>
+        </svg>
+        <svg class="stars" viewBox="0 0 140 40"><use href="#spark" x="10" y="10" fill="#ffb536"/><use href="#spark" transform="translate(17 24) scale(.55)" fill="#77af87"/><use href="#spark" transform="translate(125 9) scale(.6)" fill="#79b08a"/><use href="#spark" x="131" y="23" fill="#ffb536"/></svg>
+      </div>
+      <h1 class="hero-title">MBTI 已经过时，VBTI 来了。</h1>
+      <div class="cast" id="home-cast"></div>
+      <div class="cta-stack">
+        <button type="button" class="btn btn-primary" id="btn-start"><svg aria-hidden="true" viewBox="0 0 12 14" width="16" height="18"><path fill="#ffda69" d="M0 0h3v2h3v2h3v2h3v2H9v2H6v2H3v2H0z"/></svg>开始测试</button>
+        <button type="button" class="btn btn-secondary" id="btn-resume" style="display:none"></button>
+      </div>
+      <p class="home-meta">10 道情境题<span></span>特别经历<span></span>27 个角色</p>
+    </div>
+    <footer class="home-foot"><a class="maker" id="home-maker" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 20 20"><use href="#code-buddy"/></svg>由 <b>MiniMax Code</b> 创建</a><br>仅供娱乐，别拿它当诊断、面试或绩效判决书。</footer>
+  </section>
+
+  <section id="view-quiz" class="view">
+    <header class="play-nav">
+      <svg class="play-logo" viewBox="0 0 93 29" aria-label="VBTI"><use href="#arcade-logo"/></svg>
+      <button type="button" class="btn-ghost-link" id="btn-quit-quiz">返回首页</button>
+    </header>
+    <div class="quiz-topbar"><span id="quiz-stage"></span>
+      <div class="progress-track"><div id="quiz-progress-fill"></div></div>
+      <span id="quiz-step-num">1 / 10</span>
+    </div>
+    <div class="quiz-stage"><div class="quiz-card">
+      <div class="speaker"><svg aria-hidden="true" viewBox="0 0 20 20"><use href="#code-buddy"/></svg>MiniMax Code<svg aria-hidden="true" class="signal" viewBox="0 0 43 20" shape-rendering="crispEdges">
+        <path fill="#ff763e" d="M0 8h3v5H0zM5 4h3v12H5z"/>
+        <path fill="#f45463" d="M10 1h3v17h-3zm5 4h3v9h-3z"/>
+        <path fill="#d754a7" d="M20 8h3v4h-3zm5-3h3v10h-3z"/>
+        <path fill="#876ce1" d="M30 1h3v17h-3z"/>
+        <path fill="#438afa" d="M35 5h3v10h-3zM40 8h3v5h-3z"/>
+      </svg></div>
+      <p class="quiz-q-text" id="quiz-question-text" aria-live="polite"></p>
+      <div id="quiz-hint"></div>
+      <div id="quiz-groups" role="group" aria-label="选择话题"></div>
+      <div class="quiz-options" id="quiz-options"></div>
+      <div class="quiz-controls">
+        <button type="button" class="btn-ghost-link" id="btn-prev-q">← 上一步</button>
+        <button type="button" class="btn-ghost-link" id="btn-skip">都不像，跳过</button>
+        <button type="button" class="btn btn-primary" id="btn-next" hidden></button>
+      </div>
+    </div>
+    <div id="quiz-friend" aria-hidden="true"></div></div>
+  </section>
+
+  <section id="view-loading" class="view">
+    <div class="loading-card" role="status">
+      <svg aria-hidden="true" width="68" height="68" viewBox="0 0 20 20"><use href="#code-buddy"/></svg>
+      <h2>正在匹配你的身份…</h2><p id="loading-joke"></p>
+    </div>
+  </section>
+
+  <section id="view-result" class="view">
+    <header class="play-nav">
+      <svg class="play-logo" viewBox="0 0 93 29" aria-label="VBTI"><use href="#arcade-logo"/></svg>
+      <a class="maker" id="result-maker" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 20 20"><use href="#code-buddy"/></svg>由 <b>MiniMax Code</b> 创建</a>
+      <button class="btn-ghost-link" id="quick-dex" type="button">身份图鉴</button>
+      <button class="btn-ghost-link" id="btn-restore" type="button">返回首页</button>
+    </header>
+    <div class="result-layout">
+    <div id="result-hero-card">
+      <div class="rank"><span id="report-kind"></span><span id="res-code"></span></div>
+      <h1 id="res-cn"></h1>
+      <div class="avatar-stage">
+        <svg aria-hidden="true" viewBox="0 0 300 190"><use href="#spark" x="29" y="54" fill="#ffb629" transform="scale(2) translate(-11 -29)"/><use href="#spark" transform="translate(251 32) scale(1.5)" fill="#147eff"/><use href="#spark" transform="translate(275 104) scale(2.5)" fill="#ffb629"/><use href="#spark" transform="translate(40 145) scale(1.6)" fill="#16bce7"/></svg>
+        <div id="res-avatar"></div>
+        <div id="res-extra" hidden></div>
+      </div>
+      <div class="quip"><span></span><strong></strong></div>
+      <div id="experience-switch" aria-label="选择要展示的经历"></div>
+      <div class="action-row">
+        <button type="button" class="btn btn-primary" id="btn-make-poster"><svg aria-hidden="true" viewBox="0 0 20 20" fill="#ffda69"><use href="#upload"/></svg>生成分享海报</button>
+        <button type="button" class="btn btn-secondary" id="btn-retry">再测一次</button>
+      </div>
+    </div>
+
+    <div class="result-stack">
+      <section class="why">
+        <div class="why-head">
+          <h3 class="section-heading" id="why-heading"></h3>
+          <button type="button" id="all-events" class="btn-ghost-link" hidden></button>
+          <button type="button" id="btn-edit" class="btn-ghost-link">修改答案</button>
+        </div>
+        <div id="why-list"></div>
+      </section>
+      <div class="psa-banner" id="res-psa" hidden><span></span><button type="button" class="btn-ghost-link">高权限操作前，先看莽夫的三条提醒 ↗</button></div>
+      <section id="easter">
+        <a id="code-qr" aria-label="扫码打开 MiniMax Code 网页版" title="扫码打开 MiniMax Code 网页版" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 41 41" shape-rendering="crispEdges" aria-hidden="true"><path fill="#122834"/></svg></a>
+        <div class="bonus-head"><svg aria-hidden="true" viewBox="0 0 20 20"><use href="#code-buddy"/></svg><strong id="bonus-title"></strong></div>
+        <p id="bonus-prompt"></p>
+        <div class="bonus-actions"><button id="btn-copy" type="button">复制挑战</button>
+        <a id="code-link" target="_blank" rel="noopener noreferrer">去 MiniMax Code 试试 ↗</a></div>
+        <small id="copy-status" role="status"></small>
+      </section>
+      <div class="duos" id="duos">
+        <h3 class="section-heading">最佳搭子与群聊冤家</h3>
+        <div class="relations-grid" id="res-relations"></div>
+      </div>
+      <details id="story">
+        <summary>性格解读与日常写照</summary>
+        <div class="res-intro-quote" id="res-intro"></div>
+        <p class="res-desc-body" id="res-desc"></p>
+        <h3 class="section-heading">日常写照</h3>
+        <ul class="belike-list" id="res-belike"></ul>
+
+      </details>
+      <details id="answers"><summary>我的五个维度</summary><div id="answers-body"></div></details>
+      <div class="more-links">
+        <button type="button" class="btn-ghost-link" id="btn-open-pokedex-res">27 种身份图鉴</button>
+        <button type="button" class="btn-ghost-link" id="btn-back-home">返回首页</button>
+      </div>
+    </div>
+    </div>
+    <div class="result-disclaimer">仅供娱乐，别拿它当诊断、面试或绩效判决书。</div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="modal-reading">
+  <div role="dialog" aria-modal="true" aria-labelledby="reading-title" class="modal-box">
+    <div class="modal-head">
+      <h2 id="reading-title"></h2>
+      <button type="button" class="modal-close" aria-label="关闭" data-close-modal="modal-reading">&times;</button>
+    </div>
+    <div class="modal-scroll" id="reading-content"></div>
+  </div>
+</div>
+
+<!-- ==================== 弹窗 A：27 种身份全图鉴 ==================== -->
+<div class="modal-backdrop" id="modal-pokedex">
+  <div role="dialog" aria-modal="true" class="modal-box">
+    <div class="modal-head">
+      <h2>身份图鉴 <span id="pokedex-count"></span></h2>
+      <button type="button" class="modal-close" aria-label="关闭" data-close-modal="modal-pokedex">&times;</button>
+    </div>
+    <div class="modal-scroll">
+      <div class="pokedex-toolbar">
+        <span style="font-size:13px;color:var(--muted)">点角色看解读和分享海报</span>
+        <button type="button" class="btn btn-secondary" id="btn-filter-collected" style="font-size:13px;padding:7px 14px">
+          只看已测
+        </button>
+      </div>
+      <div class="pokedex-grid" id="pokedex-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 弹窗 B：单个身份详情 ==================== -->
+<div class="modal-backdrop" id="modal-peek">
+  <div role="dialog" aria-modal="true" class="modal-box" style="max-width:600px">
+    <div class="modal-head">
+      <h2>身份详情</h2>
+      <button type="button" class="modal-close" aria-label="关闭" data-close-modal="modal-peek">&times;</button>
+    </div>
+    <div class="modal-scroll" id="peek-body"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-poster">
+  <div role="dialog" aria-modal="true" aria-labelledby="poster-title" class="modal-box">
+    <div class="modal-head">
+      <h2 id="poster-title">分享海报</h2>
+      <button type="button" class="modal-close" aria-label="关闭" data-close-modal="modal-poster">&times;</button>
+    </div>
+    <div class="modal-scroll">
+      <div class="poster-controls">
+        <button type="button" class="ratio-tab active" data-poster-ratio="9:16">竖版 9:16</button>
+        <button type="button" class="ratio-tab" data-poster-ratio="16:9">横版 16:9</button>
+      </div>
+      <div class="poster-img-wrap"><img id="poster-preview-img" alt="VBTI 分享海报"></div>
+      <p id="poster-status" role="status"></p>
+      <button type="button" class="btn btn-primary" id="btn-download-poster">保存高清 PNG</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// __INLINE_JS__
+</script>
+</body>
+</html>
